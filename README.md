@@ -22,7 +22,8 @@
 [`results/hypothesis/observations.md`](results/hypothesis/observations.md)-д
 тэмдэглэв. AI тестийн coverage feedback, нэгтгэсэн үр дүн, дүгнэлтийг
 [`results/ai/comparison.md`](results/ai/comparison.md)-д үзнэ; хоёр дахь тусдаа
-AI туслахын suite-ийг гарал үүсэл зохиохгүйн тулд pending гэж үлдээв.
+ChatGPT suite-ийг [`results/ai/suite_2_chatgpt.md`](results/ai/suite_2_chatgpt.md)
+хэсэгт гарал үүсэл, туршилтын бодит үр дүнгийн хамт тэмдэглэв.
 
 Бүх дууссан suite-ийг дахин ажиллуулах команд:
 
@@ -32,10 +33,11 @@ AI туслахын suite-ийг гарал үүсэл зохиохгүйн ту
   tests\test_hypothesis_properties.py `
   tests\test_ai_suite_1_initial.py `
   tests\test_ai_suite_1_feedback.py `
+  tests\test_ai_suite_2_chatgpt.py `
   --cov=calc --cov-report=term-missing
 ```
 
-Энэ ажиллуулалт гурван хүлээгдэж буй failure гаргана: бүгд баримтжуулсан
+Энэ ажиллуулалт дөрвөн хүлээгдэж буй failure гаргана: бүгд баримтжуулсан
 онооны хүрээ/алдааны гэрээтэй зөрсөн `lab=41` оролтыг илрүүлнэ. Туршилтын
 зорилго нь энэ зөрүүг ил гаргах тул `calc.py`-г өөрчлөөгүй.
 
