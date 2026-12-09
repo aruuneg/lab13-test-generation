@@ -18,6 +18,8 @@
 Эхний Pynguin туршилт ба coverage-ийн ажиглалтыг
 [`results/pynguin/observations.md`](results/pynguin/observations.md)-д,
 автоматаар үүссэн тест болон тайланг нэг хавтсанд хадгалав. Hypothesis-ийн
-шинжилгээ болон AI тестийн харьцуулалтыг бодит туршилтын дараа нэмнэ.
+шинж чанар ба олдсон эсрэг жишээг
+[`results/hypothesis/observations.md`](results/hypothesis/observations.md)-д
+тэмдэглэв. AI тестийн харьцуулалт дараагийн хэсэгт бодит туршилтын дараа нэмнэ.
 
 > 1. Сануулга: 5 commit 21 секундэд үүссэн, results/ бүгд commit-оос өмнө гарсан — ажлын явцаар commit хий.
