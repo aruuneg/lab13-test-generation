@@ -18,6 +18,9 @@ Suite 2 нь хэрэглэгчийн өгсөн ChatGPT тестийн код �
 [`test_ai_suite_2_chatgpt.py`](../../tests/test_ai_suite_2_chatgpt.py)-д
 өөрчлөлтгүй нэмэгдсэн. Гарал үүслийн тэмдэглэл, тестийн чанарын үнэлгээ,
 ажиллуулалтын үр дүнг [`suite_2_chatgpt.md`](suite_2_chatgpt.md)-д хадгалав.
+Дараагийн ChatGPT review нь буруу хүлээгдэж буй утга, зохиомол API илрээгүй гэж
+баталсан; `lab=41` шалгалт нь зөв oracle тул defect илрүүлэлт, hallucination
+хоёрын ялгааг тэмдэглэв.
 
 ## Үр дүн ба coverage
 
@@ -29,6 +32,10 @@ Suite 2 нь хэрэглэгчийн өгсөн ChatGPT тестийн код �
 | Copilot suite 1, feedback-ийн дараа | Coverage тайлангаар 1 iteration өргөтгөсөн | 36 passed, 1 failed | 100% | `lab=41` дээр алдааны гэрээ зөрчсөнийг илрүүлсэн |
 | ChatGPT suite 2 | Хэрэглэгчээс өгсөн тестийн код, өөрчлөлтгүй | 69 passed, 1 failed | 100% | `lab=41` invalid-input тест илрүүлсэн; давхардал ба сул хүрээ/assertion байна |
 | Дууссан бүх suite | Дээрх тестүүдийг нэгтгэн ажиллуулсан | 146 passed, 4 failed, 2 xfailed | 100% | Дөрвөн failure бүгд ижил specification mismatch |
+
+ChatGPT-ийн дараагийн review бодит hallucination илрээгүй гэж дүгнэсэн.
+Тиймээс hallucination жишээ зохиохын оронд энэ үр дүнг бүртгэв; rubric заавал бодит
+hallucination жишээ шаардвал энэ нэг дэд шаардлага одоогоор биелээгүй.
 
 Нийт ажиллуулалтаар гарсан дөрвөн failure бүгд `lab=41`-тэй холбоотой:
 өргөн мужийн нийт оноо 101 болж, тухайн оролтод `ValueError` үүсээгүй.
@@ -44,6 +51,6 @@ ChatGPT suite яг `lab=41`-ийг `ValueError` хүлээж шалгаснаа�
 4. Hypothesis-ийн shrink хийсэн `lab=41` эсрэг жишээ 101 оноо буцааж, тухайн оролт ValueError өгөөгүйг харуулсан нь property тестийн гол давуу тал байв.
 5. Copilot suite 1-ийн эхний хувилбар 51% coverage-тэй байсан бол coverage feedback-ийн нэг давталт зааг болон invalid-input шалгалт нэмж 100% болгосон.
 6. ChatGPT suite 2 нь олон boundary болон invalid-input жишээтэй бөгөөд 100% coverage-тэй ч давхардсан тест, зөвхөн муж шалгах сул assertion агуулсан.
-7. Copilot ба ChatGPT-ийн suite хоёулаа `lab=41` дээрх ValueError-ийн гэрээг зөрчсөнийг илрүүлсэн боловч coverage өндөр байх нь зөв үр дүнгийн баталгаа болсонгүй.
-8. Үзсэн хүлээгдэж буй үр дүнгүүдийг спецификацтай тулгахад hallucination илрээгүй; зохиомол алдааны жишээ нэмэлгүй, бодит сул assertion-ийг тестийн чанарын асуудал гэж тэмдэглэв.
+7. Copilot ба ChatGPT-ийн suite хоёулаа production код `lab=41` дээр ValueError үүсгэхгүй байгааг илрүүлсэн боловч coverage өндөр байх нь зөв үр дүнгийн баталгаа болсонгүй.
+8. ChatGPT-ийн дараагийн review ч буруу хүлээгдэж буй утга илрээгүйг баталсан тул hallucination жишээ зохиогоогүй, харин бодит сул assertion-ийг чанарын асуудал гэж бүртгэв.
 9. Бүх suite нэгтгэхэд 146 passed, 4 failed, 2 xfailed, 100% мөрийн coverage гарсан бөгөөд дөрвөн failure нь нэг specification mismatch-ийг давтан баталсан.

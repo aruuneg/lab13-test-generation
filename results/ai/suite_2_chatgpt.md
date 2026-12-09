@@ -15,5 +15,9 @@ max/min total-score жишээ болон дүнгийн зарим шалгал
 илүүдэлтэй; мөн component boundary тестийн хэсэг үр дүнг яг хүлээгдэж буй
 утгатай тулгахгүй, зөвхөн 0–100 хязгаарыг шалгана. Хүлээгдэж буй утгуудыг
 `calc.py` docstring specification-тай тулгахад буруу oracle/hallucination
-илрээгүй. 100% coverage нь correctness батлахгүй; `lab=41` failure үүнийг
-харуулж байна.
+илрээгүй. Хэрэглэгчийн өгсөн ChatGPT-ийн дараагийн review мөн suite-ийн
+хүлээгдэж буй утгууд ба API-г зөв гэж баталж, `lab=41` шалгалт нь hallucination
+биш, production кодын specification зөрчлийг илрүүлж байгааг тодруулсан.
+Тиймээс hallucination жишээ болон засвар байхгүй; review-ийн үр дүнг хуурамч
+жишээгээр орлуулсангүй. 100% coverage нь correctness батлахгүй; `lab=41`
+failure үүнийг харуулж байна.

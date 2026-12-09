@@ -58,7 +58,10 @@ AI suite-үүдийн засвар болон hallucination шалгалт:
 [`results/ai/suite_2_chatgpt.md`](results/ai/suite_2_chatgpt.md).
 Spec-тай тулгасан тестүүдэд буруу хүлээгдэж буй утга буюу hallucination
 илрээгүй тул зохиомол жишээ нэмээгүй; харин давхардсан болон сул assertion-ийг
-тестийн чанарын сул тал гэж тусад нь тэмдэглэсэн.
+тестийн чанарын сул тал гэж тусад нь тэмдэглэсэн. ChatGPT-ийн дараагийн review
+энэ дүгнэлтийг баталгаажуулж, `lab=41` assertion зөв бөгөөд production кодын
+алдааг илрүүлж байгааг тэмдэглэсэн. Яг review-ийн тэмдэглэл
+[`results/ai/suite_2_chatgpt.md`](results/ai/suite_2_chatgpt.md)-д байна.
 
 ### Нэгтгэсэн үр дүн ба дүгнэлт
 
