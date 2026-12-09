@@ -21,14 +21,14 @@ Suite 2 нь хэрэглэгчийн өгсөн ChatGPT тестийн код �
 
 ## Үр дүн ба coverage
 
-| Арга / багц | Үр дүн | Coverage | Тайлбар |
-|---|---:|---:|---|
-| Pynguin үүсгэсэн тест | 25 passed, 2 xfailed | 97% мөр (`pytest-cov`); 96.36% Pynguin bytecode metric | Өөр өөр хэмжүүр |
-| Hypothesis properties | 16 passed, 2 failed | 92% мөр | Хоёр failure нь `lab=41` оролтоор илэрсэн |
-| Copilot suite 1, эхний хувилбар | 4 passed | 51% мөр | Feedback-ээс өмнө |
-| Copilot suite 1, feedback-ийн дараа | 36 passed, 1 failed | 100% мөр | Нэг failure нь `lab=41` оролтод алдааны гэрээ зөрчсөн |
-| ChatGPT suite 2 | 69 passed, 1 failed | 100% мөр | `lab=41` дээрх алдааны гэрээг алдсан |
-| Дууссан бүх suite нэгтгэсэн | 146 passed, 4 failed, 2 xfailed | 100% мөр | Дөрвөн failure нь ижил specification mismatch-ийг илрүүлнэ |
+| Арга / багц | Тохиргоо | Үр дүн | Мөрийн coverage | Алдаа илрүүлэлт ба тестийн чанар |
+|---|---|---:|---:|---|
+| Pynguin | Python 3.12.10, Pynguin 0.48.0, seed 13, 30 секунд | 25 passed, 2 xfailed | 97% (Pynguin bytecode: 96.36%) | Нууц алдааг заасан assertion илрээгүй; автоматаар үүсгэсэн тест |
+| Hypothesis | 8 property, дөрвөн төрөл; зориуд өргөн `lab=0..50` | 16 passed, 2 failed | 92% | `lab=41`-ийг shrink хийж 101 буцаах болон ValueError үүсэхгүйг илрүүлсэн |
+| Copilot suite 1, эхний | 4 representative test | 4 passed | 51% | Алдаа илрээгүй; зааг болон invalid input хамраагүй |
+| Copilot suite 1, feedback-ийн дараа | Coverage тайлангаар 1 iteration өргөтгөсөн | 36 passed, 1 failed | 100% | `lab=41` дээр алдааны гэрээ зөрчсөнийг илрүүлсэн |
+| ChatGPT suite 2 | Хэрэглэгчээс өгсөн тестийн код, өөрчлөлтгүй | 69 passed, 1 failed | 100% | `lab=41` invalid-input тест илрүүлсэн; давхардал ба сул хүрээ/assertion байна |
+| Дууссан бүх suite | Дээрх тестүүдийг нэгтгэн ажиллуулсан | 146 passed, 4 failed, 2 xfailed | 100% | Дөрвөн failure бүгд ижил specification mismatch |
 
 Нийт ажиллуулалтаар гарсан дөрвөн failure бүгд `lab=41`-тэй холбоотой:
 өргөн мужийн нийт оноо 101 болж, тухайн оролтод `ValueError` үүсээгүй.
@@ -38,12 +38,12 @@ ChatGPT suite яг `lab=41`-ийг `ValueError` хүлээж шалгаснаа�
 
 ## Дүгнэлт
 
-1. Pynguin-ийн 30 секундийн хайлт 25 тест амжилттай, 2 тест xfailed үр дүн гаргаж, өөрийн bytecode хэмжүүрээр 96.36% coverage тайлагнав.
-2. Pytest-cov Pynguin-ийн тестээр 97% мөрийн coverage хэмжсэн тул эдгээр хоёр хувь ижил хэмжүүр биш.
-3. Анхны Pynguin экспорт CP1252 кодчиллын алдаатай байсан бөгөөд UTF-8 горимоор дахин ажиллуулахад тест амжилттай экспортлогдсон.
-4. Hypothesis-ийн найман property дөрвөн ангиллыг хамарч, 16 шалгалт тэнцэж хоёр specification mismatch илрүүлэв.
-5. Хоёр mismatch-ийн хамгийн бага эсрэг жишээ нь `lab=41` бөгөөд нийт оноо 101 болсныг туршилт харуулсан.
-6. Copilot suite 1-ийн эхний хувилбар 51% coverage өгч, coverage feedback-ийн дараах нэг итераци мөрийн coverage-ийг 100% болгосон.
-7. 100% coverage болсон ч `lab=41` утгад `ValueError` хүлээсэн шалгалт бүтэлгүй хэвээр үлдсэн тул coverage нь correctness-ийн баталгаа биш.
-8. Хэрэглэгчийн өгсөн ChatGPT suite 69 шалгалт давж, `lab=41` алдааны гэрээг алдсан нэг failure гаргасан; line coverage 100% байв.
-9. Дууссан suite-үүдийг нэгтгэхэд 146 passed, 4 failed, 2 xfailed бөгөөд дөрвөн failure ижил specification mismatch-ийг баталгаажуулав.
+1. Pynguin-ийн 30 секундийн хайлт 25 тест давж, 2 xfailed гаргасан бөгөөд өөрийн bytecode хэмжүүрээр 96.36%, pytest-cov-оор 97% мөрийн coverage авсан.
+2. Pynguin-ийн давуу тал нь тестийг автоматаар үүсгэхэд боловч энэ ажиллуулалтаар нууц алдааг илрүүлсэн бүтэлгүй assertion гараагүй.
+3. Hypothesis-ийн найман property дөрвөн төрлийг хамарч 16 шалгалт давсан бөгөөд зориуд өргөн `lab=0..50` мужаас алдааг олсон.
+4. Hypothesis-ийн shrink хийсэн `lab=41` эсрэг жишээ 101 оноо буцааж, тухайн оролт ValueError өгөөгүйг харуулсан нь property тестийн гол давуу тал байв.
+5. Copilot suite 1-ийн эхний хувилбар 51% coverage-тэй байсан бол coverage feedback-ийн нэг давталт зааг болон invalid-input шалгалт нэмж 100% болгосон.
+6. ChatGPT suite 2 нь олон boundary болон invalid-input жишээтэй бөгөөд 100% coverage-тэй ч давхардсан тест, зөвхөн муж шалгах сул assertion агуулсан.
+7. Copilot ба ChatGPT-ийн suite хоёулаа `lab=41` дээрх ValueError-ийн гэрээг зөрчсөнийг илрүүлсэн боловч coverage өндөр байх нь зөв үр дүнгийн баталгаа болсонгүй.
+8. Үзсэн хүлээгдэж буй үр дүнгүүдийг спецификацтай тулгахад hallucination илрээгүй; зохиомол алдааны жишээ нэмэлгүй, бодит сул assertion-ийг тестийн чанарын асуудал гэж тэмдэглэв.
+9. Бүх suite нэгтгэхэд 146 passed, 4 failed, 2 xfailed, 100% мөрийн coverage гарсан бөгөөд дөрвөн failure нь нэг specification mismatch-ийг давтан баталсан.
