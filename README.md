@@ -20,6 +20,23 @@
 автоматаар үүссэн тест болон тайланг нэг хавтсанд хадгалав. Hypothesis-ийн
 шинж чанар ба олдсон эсрэг жишээг
 [`results/hypothesis/observations.md`](results/hypothesis/observations.md)-д
-тэмдэглэв. AI тестийн харьцуулалт дараагийн хэсэгт бодит туршилтын дараа нэмнэ.
+тэмдэглэв. AI тестийн coverage feedback, нэгтгэсэн үр дүн, дүгнэлтийг
+[`results/ai/comparison.md`](results/ai/comparison.md)-д үзнэ; хоёр дахь тусдаа
+AI туслахын suite-ийг гарал үүсэл зохиохгүйн тулд pending гэж үлдээв.
+
+Бүх дууссан suite-ийг дахин ажиллуулах команд:
+
+```powershell
+.\.tools\python\python.exe -X utf8 -m pytest -q `
+  results\pynguin\test_calc.py `
+  tests\test_hypothesis_properties.py `
+  tests\test_ai_suite_1_initial.py `
+  tests\test_ai_suite_1_feedback.py `
+  --cov=calc --cov-report=term-missing
+```
+
+Энэ ажиллуулалт гурван хүлээгдэж буй failure гаргана: бүгд баримтжуулсан
+онооны хүрээ/алдааны гэрээтэй зөрсөн `lab=41` оролтыг илрүүлнэ. Туршилтын
+зорилго нь энэ зөрүүг ил гаргах тул `calc.py`-г өөрчлөөгүй.
 
 > 1. Сануулга: 5 commit 21 секундэд үүссэн, results/ бүгд commit-оос өмнө гарсан — ажлын явцаар commit хий.
